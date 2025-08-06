@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passion's Xhayl3x</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'brand-background': '#0D0D0D',
+              'brand-surface': '#1A1A1A',
+              'brand-primary': '#C70039',
+              'brand-primary-hover': '#9F002D',
+              'brand-accent': '#E6A919',
+              'brand-accent-hover': '#D4980C',
+              'brand-secondary': '#F5F5F5',
+              'brand-text-primary': '#EAEAEA',
+              'brand-text-secondary': '#A0A0A0',
+              'brand-border': '#2A2A2A',
+            },
+            keyframes: {
+              aurora: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+               pulse: {
+                '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(199, 0, 57, 0.4)' },
+                '50%': { transform: 'scale(1.03)', boxShadow: '0 0 30px 15px rgba(199, 0, 57, 0)' },
+              },
+              shimmer: {
+                '100%': { transform: 'translateX(100%)' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(25px) translateZ(0)' },
+                '100%': { opacity: '1', transform: 'translateY(0) translateZ(0)' },
+              }
+            },
+            animation: {
+              aurora: 'aurora 20s ease infinite',
+              pulse: 'pulse 3s infinite',
+              shimmer: 'shimmer 1.5s infinite',
+              fadeInUp: 'fadeInUp 0.6s ease-out forwards',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        /* More complex, darker animated aurora background */
+        background: linear-gradient(-45deg, #0d0d0d, #1a0f1f, #3c1a1a, #0d0d0d);
+        background-size: 400% 400%;
+        animation: aurora 20s ease infinite;
+        transform-style: preserve-3d;
+        perspective: 1000px;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        /* Dark overlay to ensure readability */
+        background-color: rgba(10, 10, 10, 0.6);
+        /* The backdrop-filter is crucial for the glassmorphism effect on components */
+        backdrop-filter: blur(50px);
+        -webkit-backdrop-filter: blur(50px);
+        z-index: -1;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-brand-text-primary font-sans antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
